@@ -1,0 +1,10 @@
+package com.safesphere.repository;
+
+import com.safesphere.model.EmergencyContact;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+
+public interface EmergencyContactRepository extends JpaRepository<EmergencyContact, Long> {
+    List<EmergencyContact> findByUserIdOrderByPriorityOrderAsc(Long userId);
+}
